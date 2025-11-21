@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma Coworking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+  <a class="skip-link" href="#main" tabindex="0">Pular para o conteúdo</a>
+
+  <div id="status" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:var(--primary);" role="navigation" aria-label="Menu principal">
+      <div class="container-fluid justify-content-center"> 
+        <a class="navbar-brand" href="#" id="brand">Plataforma Coworking</a>
+        <div id="logoutBtn" class="d-none logout-center-position"> 
+          <button class="btn btn-outline-light" onclick="logout()">Sair</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container py-4" role="main">
+    <section class="login-container shadow-lg" id="loginScreen" aria-labelledby="loginTitle">
+      <h2 id="loginTitle" class="text-center">Login</h2>
+      <form id="loginForm" onsubmit="event.preventDefault(); login();" novalidate>
+        <div class="mb-2">
+          <label for="loginEmail" class="form-label">E-mail</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="E-mail" autocomplete="email" required aria-required="true" />
+          <div id="loginEmail-error" class="field-error" aria-live="polite"></div>
+        </div>
+        <div class="mb-2">
+          <label for="loginPassword" class="form-label">Senha</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Senha" autocomplete="current-password" required aria-required="true" />
+          <div id="loginPassword-error" class="field-error" aria-live="polite"></div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Entrar</button>
+      </form>
+      <p class="text-center mt-2">Não tem conta? <a href="#" onclick="showRegister(); return false;">Cadastre-se</a></p>
+    </section>
+
+    <section class="register-container d-none shadow-lg" id="registerScreen" aria-labelledby="registerTitle">
+      <h2 id="registerTitle" class="text-center">Cadastro</h2>
+      <form id="registerForm" onsubmit="event.preventDefault(); register();" novalidate>
+        <div class="mb-2">
+          <label for="registerName" class="form-label">Nome</label>
+          <input type="text" id="registerName" class="form-control" placeholder="Nome" autocomplete="name" required aria-required="true" />
+          <div id="registerName-error" class="field-error" aria-live="polite"></div>
+        </div>
+        <div class="mb-2">
+          <label for="registerEmail" class="form-label">E-mail</label>
+          <input type="email" id="registerEmail" class="form-control" placeholder="E-mail" autocomplete="email" required aria-required="true" />
+          <div id="registerEmail-error" class="field-error" aria-live="polite"></div>
+        </div>
+        <div class="mb-2">
+          <label for="registerPassword" class="form-label">Senha</label>
+          <input type="password" id="registerPassword" class="form-control" placeholder="Senha" autocomplete="new-password" required aria-required="true" />
+          <div id="registerPassword-error" class="field-error" aria-live="polite"></div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Cadastrar</button>
+      </form>
+      <p class="text-center mt-2">Já tem conta? <a href="#" onclick="showLogin(); return false;">Faça login</a></p>
+    </section>
+
+    <section id="mainScreen" class="d-none" aria-labelledby="spacesTitle">
+      <h2 id="spacesTitle" class="mb-3">Espaços Disponíveis</h2>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label for="searchInput" class="form-label visually-hidden">Pesquisar</label>
+          <input type="search" id="searchInput" class="form-control" placeholder="Pesquisar espaço..." onkeyup="loadCards()" />
+        </div>
+        <div class="col-md-6">
+          <label for="sortSelect" class="form-label visually-hidden">Ordenar</label>
+          <select id="sortSelect" class="form-select" onchange="loadCards()">
+            <option value="none">Ordenar por...</option>
+            <option value="priceAsc">Preço: Menor para Maior</option>
+            <option value="priceDesc">Preço: Maior para Menor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" id="cardsContainer" tabindex="0" aria-live="polite" aria-relevant="additions"></div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmationTitle">Confirme o Aluguel</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-3">
+            <strong class="text-danger">Instrução:</strong> Revise o espaço e o preço antes de prosseguir para o pagamento.
+          </p>
+          <div class="card p-3 bg-light">
+            <h6 class="card-title" id="confirmSpaceName"></h6>
+            <p class="card-text mb-1" id="confirmSpaceDesc"></p>
+            <p class="card-text mb-0" id="confirmSpacePrice"></p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Voltar</button>
+          <button type="button" class="btn btn-primary" onclick="goToPayment()">Continuar para Pagamento</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h5 class="modal-title" id="paymentTitle">Pagamento</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="spaceInfo" class="mb-2"></p>
+
+          <label for="paymentMethod" class="form-label">Forma de pagamento:</label>
+          <select id="paymentMethod" class="form-select mb-2" onchange="togglePaymentFields()" aria-describedby="paymentHelp">
+            <option value="credit">Cartão de Crédito</option>
+            <option value="debit">Cartão de Débito</option>
+            <option value="pix">PIX</option>
+            <option value="boleto">Boleto</option>
+          </select>
+
+          <div id="paymentHelp" class="form-text mb-2">Escolha a forma de pagamento.</div>
+
+          <div id="cardFields" class="mb-2">
+            <div class="mb-2">
+              <label for="cardNumber" class="form-label">Número do cartão</label>
+              <input type="text" id="cardNumber" class="form-control" inputmode="numeric" autocomplete="cc-number" />
+              <div id="cardNumber-error" class="field-error" aria-live="polite"></div>
+            </div>
+            <div class="mb-2">
+              <label for="cardName" class="form-label">Nome no cartão</label>
+              <input type="text" id="cardName" class="form-control" autocomplete="cc-name" />
+              <div id="cardName-error" class="field-error" aria-live="polite"></div>
+            </div>
+            <div class="row">
+              <div class="col-6 mb-2">
+                <label for="cardExpiry" class="form-label">MM/AA</label>
+                <input type="text" id="cardExpiry" class="form-control" inputmode="numeric" placeholder="MM/AA" />
+                <div id="cardExpiry-error" class="field-error" aria-live="polite"></div>
+              </div>
+              <div class="col-6 mb-2">
+                <label for="cardCVV" class="form-label">CVV</label>
+                <input type="password" id="cardCVV" class="form-control" inputmode="numeric" autocomplete="cc-csc" />
+                <div id="cardCVV-error" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="pixFields" class="text-center d-none mb-2" aria-hidden="true">
+            <p>Escaneie o QR Code:</p>
+            <img src="qrcode.png" alt="PIX QR Code para pagamento" class="img-fluid mx-auto">
+          </div>
+
+          <div id="boletoFields" class="text-center d-none mb-2" aria-hidden="true">
+            <p>Use o código de barras:</p>
+            <img src="codebar.jpg" alt="Imagem do código de barras do boleto" class="img-fluid mx-auto">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn payment-btn-final" onclick="confirmPayment()">PAGAR AGORA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="reviewModal" tabindex="-1" aria-labelledby="reviewTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <h5 class="modal-title" id="reviewTitle">Deixe sua avaliação</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="reviewSpaceInfo"></p>
+          <div class="mb-2" role="radiogroup" aria-label="Classificação por estrelas" id="starGroup">
+            <button class="star" data-value="1" type="button" aria-label="1 estrela" title="1 estrela">☆</button>
+            <button class="star" data-value="2" type="button" aria-label="2 estrelas" title="2 estrelas">☆</button>
+            <button class="star" data-value="3" type="button" aria-label="3 estrelas" title="3 estrelas">☆</button>
+            <button class="star" data-value="4" type="button" aria-label="4 estrelas" title="4 estrelas">☆</button>
+            <button class="star" data-value="5" type="button" aria-label="5 estrelas" title="5 estrelas">☆</button>
+          </div>
+          <div class="mb-2">
+            <label for="reviewComment" class="form-label visually-hidden">Comentário</label>
+            <textarea id="reviewComment" class="form-control" placeholder="Escreva sua crítica" rows="4"></textarea>
+            <div id="reviewComment-error" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" onclick="submitReview()">Enviar Avaliação</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

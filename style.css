@@ -1,0 +1,188 @@
+:root{
+  
+  --bg: #ffffff;
+  --text: #0b1220;
+  --primary: #004d99; 
+  --primary-light: #007bff; 
+  --primary-contrast: #ffffff;
+  --error: #b00020;
+  --focus-outline: 3px solid #66b3ff;
+  
+  --payment-btn: #ffc107; 
+  --payment-btn-hover: #e0ac00;
+  
+
+  --border-radius-lg: 1rem; 
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+
+  --bs-primary: var(--primary);
+  --bs-primary-rgb: 0, 77, 153; 
+}
+
+.skip-link{
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(1px,1px,1px,1px);
+  white-space: nowrap;
+  z-index: 10000;
+}
+.skip-link:focus, .skip-link:active{
+  left: 10px;
+  top: 10px;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-radius: 4px;
+}
+
+.logout-center-position {
+    position: absolute;
+    right: 1rem; 
+    top: 50%;
+    transform: translateY(-50%); 
+    z-index: 10; 
+}
+
+.visually-hidden{
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px,1px,1px,1px);
+  white-space: nowrap;
+}
+
+.field-error {
+  color: var(--error);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+:focus {
+  outline: none;
+}
+:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+body { 
+    color: var(--text); 
+    background: #f0f2f5; 
+}
+
+.form-control, .form-select {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-color: #ddd;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 0.25rem rgba(0, 77, 153, 0.25);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    border-radius: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+.btn-secondary {
+    border-radius: 0.5rem;
+}
+
+.card {
+  border-radius: var(--border-radius-lg);
+  border: none;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+  object-fit: cover;
+  height: 180px;
+  border-top-left-radius: var(--border-radius-lg);
+  border-top-right-radius: var(--border-radius-lg);
+}
+
+.card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #eee;
+    border-bottom-left-radius: var(--border-radius-lg);
+    border-bottom-right-radius: var(--border-radius-lg);
+}
+
+.login-container, .register-container {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--bg);
+    border-radius: var(--border-radius-lg);
+}
+
+.modal-content {
+    border-radius: var(--border-radius-lg);
+}
+
+.payment-btn-final {
+  background-color: var(--payment-btn);
+  border-color: var(--payment-btn);
+  color: var(--text); 
+  font-weight: bold;
+  font-size: 1.2rem; 
+  letter-spacing: 0.5px;
+  padding: 10px 20px;
+  width: 100%; 
+  max-width: 300px; 
+  border-radius: 0.75rem; 
+  transition: background-color 0.3s ease, transform 0.1s ease;
+}
+.payment-btn-final:hover {
+  background-color: var(--payment-btn-hover);
+  border-color: var(--payment-btn-hover);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.modal-footer {
+  justify-content: space-between; 
+  flex-wrap: wrap; 
+}
+
+
+#pixFields img, #boletoFields img {
+  max-width: 220px;
+  height: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.star {
+  background: transparent;
+  border: none;
+  font-size: 1.8rem; 
+  margin-right: 0.25rem;
+  cursor: pointer;
+  color: #ffb400; 
+}
+.star:focus { transform: translateY(-1px); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
